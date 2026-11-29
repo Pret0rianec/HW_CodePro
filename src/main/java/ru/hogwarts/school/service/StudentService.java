@@ -1,16 +1,16 @@
 package ru.hogwarts.school.service;
 
+import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import ru.hogwarts.school.model.Student;
 import ru.hogwarts.school.repository.StudentRepository;
 
 import java.util.*;
-import java.util.logging.Logger;
 
 @Service
 public class StudentService {
-//    private static final Logger logger = LoggerFactory.getLogger(StudentService.class);
+    private static final Logger logger = LoggerFactory.getLogger(StudentService.class);
 
     private final StudentRepository studentRepository;
 
@@ -19,53 +19,81 @@ public class StudentService {
     }
 
     public Student addStudent(Student student) {
+        logger.info("Was invoked method for add student");
+        logger.debug("Saving student: {}", student);
         return studentRepository.save(student);
     }
 
     public Student getByIdStudent(Long id) {
-        return studentRepository.findById(id).orElse(null);
+        logger.info("Was invoked method for get student by id = {}", id);
+        return studentRepository.findById(id).orElseGet(() -> {
+            logger.error("There is no student with id = {}", id);
+            return null;
+        });
     }
 
     public List<Student> getAllStudent() {
+        logger.info("Was invoked method for get all students");
         return studentRepository.findAll();
     }
 
     public Student updateStud(Long id, Student updateStudent) {
+        logger.info("Was invoked method for update student with id = {}", id);
         if (!studentRepository.existsById(id)) {
-            System.out.println("Студент с ID: " + id + " не найден.");
+            logger.error("Cannot update: student with id = {} not found", id);
             return null;
         }
         updateStudent.setId(id);
+        logger.debug("Updating student data: {}", updateStudent);
         return studentRepository.save(updateStudent);
     }
 
     public boolean removeByIdStudent(Long id) {
+        logger.info("Was invoked method for remove student with id = {}", id);
         if (studentRepository.existsById(id)) {
             studentRepository.deleteById(id);
-            System.out.println("Студент с ID: " + id + " удалён.");
+            logger.debug("Student with id = {} was successfully deleted", id);
             return true;
         }
+        logger.warn("Attempted to delete non-existent student with id = {}", id);
         return false;
     }
 
     public List<Student> filterByAge(int age) {
+        logger.info("Was invoked method for filter students by age = {}", age);
+        if (age <= 0) {
+            logger.warn("Requested filtering with non-positive age: {}", age);
+        }
         return studentRepository.findById(age);
     }
 
     public Collection<Student> findByAgeBetween(int min, int max) {
+        logger.info("Was invoked method for find students by age between {} and {}", min, max);
+        if (min > max) {
+            logger.warn("Minimum age ({}) is greater than maximum age ({})", min, max);
+        }
+        ;
         return studentRepository.findByAgeBetween(min, max);
     }
 
     public Integer getTotalCountOfStudents() {
+        logger.info("Was invoked method for get total count of students");
         return studentRepository.getTotalCountOfStudents();
     }
 
     public Double getAverageAgeOfStudents() {
+        logger.info("Was invoked method for get average age of students");
         Double averageAge = studentRepository.getAverageAgeOfStudents();
-        return averageAge != null ? averageAge : 0.0;
+        if (averageAge == null) {
+            logger.warn("Average age returned null (probably no students in database), returning 0.0");
+            return 0.0;
+        }
+        logger.debug("Calculated average age: {}", averageAge);
+        return averageAge;
     }
 
     public List<Student> getLastFiveStudents() {
+        logger.info("Was invoked method for get last five students");
         return studentRepository.getLastFiveStudents();
     }
 }

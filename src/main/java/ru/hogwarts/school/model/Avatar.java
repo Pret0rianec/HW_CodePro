@@ -16,7 +16,7 @@ public class Avatar {
     private String mediaType;
 
     @Lob
-    @Column(columnDefinition = "oid")
+    @Column(columnDefinition = "bytea")
     @JsonIgnore
     private byte[] data;
 
