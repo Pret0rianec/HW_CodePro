@@ -69,4 +69,5 @@ public class FacultyService {
         logger.info("Was invoked method for find By Name Or Color = {}", param);
         return facultyRepository.findByNameIgnoreCaseOrColorIgnoreCase(param, param);
     }
+
 }
