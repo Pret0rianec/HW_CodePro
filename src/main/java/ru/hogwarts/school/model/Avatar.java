@@ -15,6 +15,7 @@ public class Avatar {
     private long fileSize;
     private String mediaType;
 
+    @Lob
     @Column(columnDefinition = "bytea")
     @JsonIgnore
     private byte[] data;
