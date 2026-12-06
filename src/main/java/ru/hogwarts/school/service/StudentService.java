@@ -58,12 +58,24 @@ public class StudentService {
     }
 
     public Double getAverageAgeOfStudents() {
-        Double averageAge = studentRepository.getAverageAgeOfStudents();
-        return averageAge != null ? averageAge : 0.0;
+//        Double averageAge = studentRepository.getAverageAgeOfStudents();
+//        return averageAge != null ? averageAge : 0.0;
+        return studentRepository.findAll().stream()
+                .mapToInt(Student::getAge)
+                .average()
+                .orElse(0.0);
     }
 
     public List<Student> getLastFiveStudents() {
         return studentRepository.getLastFiveStudents();
     }
 
+    public List<String> getStudentNameStartsWithH(){
+        return studentRepository.findAll().stream()
+                .map(Student::getName)
+                .filter(name->name !=null && (name.startsWith("H")))
+                .map(String::toUpperCase)
+                .sorted()
+                .toList();
+    }
 }

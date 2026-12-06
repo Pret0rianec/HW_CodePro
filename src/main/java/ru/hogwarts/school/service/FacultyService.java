@@ -53,4 +53,12 @@ public class FacultyService {
     public Collection<Faculty> findByNameOrColor(String param) {
         return facultyRepository.findByNameIgnoreCaseOrColorIgnoreCase(param, param);
     }
+
+    public String getLongFacultyName() {
+        return facultyRepository.findAll().stream()
+                .map(Faculty::getName)
+                .filter(Objects::nonNull)
+                .max(Comparator.comparingInt(String::length))
+                .orElse("NO Faculty");
+    }
 }

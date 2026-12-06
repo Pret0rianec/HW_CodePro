@@ -11,6 +11,7 @@ import ru.hogwarts.school.service.StudentService;
 
 import java.util.Collection;
 import java.util.List;
+import java.util.stream.IntStream;
 
 @RestController
 @RequestMapping("student")
@@ -96,5 +97,9 @@ public class StudentController {
         return studentService.getLastFiveStudents();
     }
 
+    @GetMapping("/name-starts-with-a")
+    public List<String> getStudentNameStartsWithH(){
+        return studentService.getStudentNameStartsWithH();
+    }
 }
 
