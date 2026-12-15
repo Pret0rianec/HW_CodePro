@@ -82,18 +82,25 @@ public class StudentService {
     }
 
     public Double getAverageAgeOfStudents() {
-        logger.info("Was invoked method for get average age of students");
-        Double averageAge = studentRepository.getAverageAgeOfStudents();
-        if (averageAge == null) {
-            logger.warn("Average age returned null (probably no students in database), returning 0.0");
-            return 0.0;
-        }
-        logger.debug("Calculated average age: {}", averageAge);
-        return averageAge;
+//        Double averageAge = studentRepository.getAverageAgeOfStudents();
+//        return averageAge != null ? averageAge : 0.0;
+        return studentRepository.findAll().stream()
+                .mapToInt(Student::getAge)
+                .average()
+                .orElse(0.0);
     }
 
     public List<Student> getLastFiveStudents() {
         logger.info("Was invoked method for get last five students");
         return studentRepository.getLastFiveStudents();
+    }
+
+    public List<String> getStudentNameStartsWithH(){
+        return studentRepository.findAll().stream()
+                .map(Student::getName)
+                .filter(name->name !=null && (name.startsWith("H")))
+                .map(String::toUpperCase)
+                .sorted()
+                .toList();
     }
 }

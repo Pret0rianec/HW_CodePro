@@ -76,4 +76,8 @@ public class FacultyController {
         return ResponseEntity.ok(students);
     }
 
+    @GetMapping("/long-name")
+    public String getLongFacultyName() {
+        return facultyService.getLongFacultyName();
+    }
 }
