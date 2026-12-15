@@ -101,5 +101,14 @@ public class StudentController {
     public List<String> getStudentNameStartsWithH(){
         return studentService.getStudentNameStartsWithH();
     }
+
+    @GetMapping("/students/print-parallel")
+    public void printStudentsParallel(){
+        studentService.printStudentsParallel();
+    }
+    @GetMapping("/students/print-synchronized")
+    public void printStudentsSynchronized(){
+        studentService.printStudentsSynchronized();
+    }
 }
 
